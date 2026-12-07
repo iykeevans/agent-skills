@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Explain a concept, a piece of code, or the previous answer in Simplified Technical English (ASD-STE100 style) on a page with diagrams. Use when the user says "explain", "/explain", "explain last", "break this down", "I don't understand this", or asks for a plain or STE version of an answer.
+description: Explain a concept, a piece of code, or the previous answer in Simplified Technical English (ASD-STE100 style) on a page with diagrams. Use when the user says "explain", "/explain", "explain last", "explain the work", "break this down", "I don't understand this", or asks for a plain or STE version of an answer.
 ---
 
 # Explain
@@ -12,11 +12,13 @@ This is STE-style, not certified ASD-STE100. The official dictionary is licensed
 ## Arguments
 
 - `last` or no argument: explain the previous assistant answer in this conversation.
+- `work`: explain the work on the current branch.
 - Anything else: the topic, for example `how the request proxy works` or a file path.
 
 ## 1. Collect the source
 
 - For `last`, take the previous answer as the source. Do not add facts that it does not hold.
+- For `work`, read the commits and the diff from the default branch, plus uncommitted and untracked files. Explain what changed, why, and what the user sees. Show the change with before / after panels or the new flow. If the reason for a change is not known, say so.
 - For a topic in the current repo, read the code first. Note real `path:line` references for each part you explain.
 - For a general topic, use what you know, and mark claims you are not sure of.
 - If the source is unclear or contradicts itself, say so on the page. Do not hide the gap.
@@ -84,8 +86,9 @@ The page title is the concept in two to four words, for example "Request proxy f
 
 ## 7. Deliver
 
-- **With an Artifact tool** (Claude Code): load the `artifact-design` skill, then publish the page. Reply with the link and the summary.
-- **Without one** (Codex and other hosts): wrap the fragment in `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` … `</head><body>` … `</body></html>`, with the `<title>`, `<link>` and `<style>` in the head. Write it to a temporary directory. Reply with the absolute path and the summary.
+- **With an Artifact tool** (Claude Code): load the `artifact-design` skill if you have it, then publish the page. Reply with the link and the summary.
+- **With an artifact server that requires a full document** (it refuses content that does not start with `<!DOCTYPE html>`): wrap the fragment as in the next item, then publish it. Reply with the link and the summary.
+- **Without either** (Codex and other hosts): wrap the fragment in `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` … `</head><body>` … `</body></html>`, with the `<title>`, `<link>` and `<style>` in the head. Write it to a temporary directory. Reply with the absolute path and the summary.
 
 The page can hold code and file paths from a private repo. Publish it only as a private page. Do not send it to any other service.
 
